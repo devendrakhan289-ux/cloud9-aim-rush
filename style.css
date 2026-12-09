@@ -1,0 +1,287 @@
+/* ============================================================
+   Cloud9 Aim Rush — styles
+   Theme: Cloud9 deep navy + sky blue + white, clean esports look.
+   No external assets: everything is CSS gradients / shapes.
+   ============================================================ */
+
+:root {
+  --c9-blue: #00aeef;        /* Cloud9 sky blue */
+  --c9-blue-dark: #0077c8;
+  --navy: #06121f;           /* page background */
+  --navy-panel: #0b2138;     /* panels / arena */
+  --navy-panel-2: #0e2c4a;
+  --ink: #eaf6ff;            /* primary text */
+  --ink-dim: #9db8cc;        /* secondary text */
+  --danger: #ff3b4e;
+  --gold: #ffc857;
+  --radius: 16px;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(0, 174, 239, 0.22), transparent 60%),
+    radial-gradient(900px 500px at 85% 110%, rgba(0, 119, 200, 0.15), transparent 60%),
+    var(--navy);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  width: min(1100px, 96vw);
+  padding: 20px 0 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Screens ---------- */
+.screen { display: none; flex-direction: column; align-items: center; text-align: center; }
+.screen.active { display: flex; }
+
+/* ---------- Start screen ---------- */
+.logo { margin-top: 2vh; line-height: 0.95; }
+.logo-cloud {
+  display: block;
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  color: var(--ink);
+}
+.logo-rush {
+  display: block;
+  font-size: clamp(52px, 9vw, 96px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  background: linear-gradient(180deg, #7fdcff, var(--c9-blue) 55%, var(--c9-blue-dark));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 42px rgba(0, 174, 239, 0.25);
+}
+.tagline { margin-top: 10px; font-size: clamp(16px, 2.4vw, 22px); color: var(--ink-dim); }
+
+.howto {
+  display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+  margin: 26px 0 8px; max-width: 860px;
+}
+.howto-item {
+  flex: 1 1 220px;
+  background: var(--navy-panel);
+  border: 1px solid rgba(0, 174, 239, 0.25);
+  border-radius: var(--radius);
+  padding: 16px 14px;
+  font-size: 15px; color: var(--ink-dim);
+}
+.howto-item strong { color: var(--ink); }
+.howto-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; margin-bottom: 10px;
+  font-weight: 900; font-size: 15px; color: #04263c;
+}
+.target-dot {
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 22%, var(--c9-blue) 23% 52%, #fff 53% 68%, var(--c9-blue-dark) 69% 100%);
+}
+.combo-dot { border-radius: 12px; background: linear-gradient(180deg, #7fdcff, var(--c9-blue)); }
+.danger-dot { border-radius: 50%; background: var(--danger); color: #fff; font-size: 20px; }
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  margin-top: 22px;
+  font-family: var(--font);
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #03263c;
+  background: linear-gradient(180deg, #7fdcff, var(--c9-blue) 60%, var(--c9-blue-dark));
+  border: none; border-radius: 999px;
+  padding: 16px 46px;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0, 174, 239, 0.45);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 36px rgba(0, 174, 239, 0.6); }
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-secondary {
+  font-family: var(--font); font-weight: 700; font-size: 15px;
+  color: var(--ink); background: var(--navy-panel-2);
+  border: 1px solid var(--c9-blue); border-radius: 10px;
+  padding: 10px 18px; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--c9-blue-dark); }
+
+.btn-icon {
+  background: var(--navy-panel-2);
+  border: 1px solid rgba(0, 174, 239, 0.4);
+  border-radius: 10px; font-size: 20px;
+  width: 52px; height: 52px; cursor: pointer;
+}
+
+.hint { margin-top: 14px; font-size: 13px; color: var(--ink-dim); }
+kbd {
+  background: var(--navy-panel-2); border: 1px solid rgba(255,255,255,0.25);
+  border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font-family: var(--font);
+}
+
+/* ---------- Leaderboard ---------- */
+.board {
+  margin-top: 26px; width: min(460px, 92vw);
+  background: var(--navy-panel);
+  border: 1px solid rgba(0, 174, 239, 0.25);
+  border-radius: var(--radius);
+  padding: 16px 20px 10px;
+}
+.board h3 { font-size: 16px; letter-spacing: 0.04em; margin-bottom: 8px; }
+.board-list { list-style: none; }
+.board-list li {
+  display: flex; justify-content: space-between; gap: 10px;
+  padding: 7px 4px; font-size: 16px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+}
+.board-list li:first-child { border-top: none; }
+.board-list .b-name { font-weight: 700; letter-spacing: 0.08em; }
+.board-list .b-score { font-weight: 800; color: var(--c9-blue); }
+.board-list .b-empty { justify-content: center; color: var(--ink-dim); font-size: 14px; }
+.board-list li.b-new { background: rgba(0, 174, 239, 0.12); border-radius: 8px; }
+
+/* ---------- Game screen / HUD ---------- */
+#hud {
+  display: flex; align-items: stretch; gap: 14px;
+  width: 100%; margin-top: 4px;
+}
+.hud-item {
+  flex: 1;
+  background: var(--navy-panel);
+  border: 1px solid rgba(0, 174, 239, 0.3);
+  border-radius: var(--radius);
+  padding: 8px 10px 10px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.hud-label { font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-dim); }
+.hud-value { font-size: clamp(30px, 5.5vw, 52px); font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.hud-value .mult { margin-left: 10px; font-size: 0.55em; color: var(--gold); }
+#hud-time.low { color: var(--danger); animation: pulse 0.5s infinite alternate; }
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
+
+#timebar {
+  width: 100%; height: 8px; margin: 10px 0;
+  background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden;
+}
+#timebar-fill {
+  height: 100%; width: 100%;
+  background: linear-gradient(90deg, var(--c9-blue-dark), var(--c9-blue), #7fdcff);
+  border-radius: 99px;
+}
+
+/* ---------- Arena & targets ---------- */
+#arena {
+  position: relative;
+  width: 100%;
+  height: min(62vh, 620px);
+  min-height: 340px;
+  background:
+    radial-gradient(700px 320px at 50% 0%, rgba(0, 174, 239, 0.12), transparent 70%),
+    var(--navy-panel);
+  border: 2px solid rgba(0, 174, 239, 0.35);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.target {
+  position: absolute;
+  border-radius: 50%;
+  cursor: crosshair;
+  /* Bullseye painted with gradients: white core, blue ring, white ring, deep-blue rim. */
+  background: radial-gradient(circle,
+    #ffffff 0 20%,
+    var(--c9-blue) 21% 48%,
+    #ffffff 49% 64%,
+    var(--c9-blue-dark) 65% 88%,
+    #04263c 89% 100%);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.85), 0 6px 22px rgba(0, 174, 239, 0.55);
+  animation: target-spawn 0.14s ease-out, target-shrink linear forwards;
+  will-change: transform, opacity;
+}
+@keyframes target-spawn { from { transform: scale(0.3); } to { transform: scale(1); } }
+@keyframes target-shrink { from { opacity: 1; } to { opacity: 0.55; } }
+
+/* Trap target: red, marked with a cross. */
+.target.trap {
+  background: radial-gradient(circle, #ff8a94 0 30%, var(--danger) 55%, #a3121f 100%);
+  box-shadow: 0 0 0 3px rgba(255, 59, 78, 0.5), 0 6px 22px rgba(255, 59, 78, 0.45);
+}
+.target.trap::after {
+  content: "✕";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 900; font-size: 0.9em;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+/* Hit feedback: quick expand + fade before removal. */
+.target.hit { animation: target-hit 0.16s ease-out forwards; pointer-events: none; }
+@keyframes target-hit { to { transform: scale(1.35); opacity: 0; } }
+
+/* Floating score popups inside the arena. */
+.popup {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-weight: 900; font-size: 24px; color: #7fdcff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  animation: popup-float 0.7s ease-out forwards;
+  z-index: 5;
+}
+.popup.bad { color: var(--danger); }
+@keyframes popup-float {
+  from { opacity: 1; margin-top: 0; }
+  to   { opacity: 0; margin-top: -46px; }
+}
+
+/* ---------- End screen ---------- */
+.end-kicker { margin-top: 2vh; font-size: 18px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-dim); }
+.rank {
+  font-size: clamp(44px, 8vw, 84px); font-weight: 900; letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #ffe9a8, var(--gold) 60%, #d99a16);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.end-score { font-size: clamp(40px, 7vw, 68px); font-weight: 900; font-variant-numeric: tabular-nums; }
+.end-score::after { content: " PTS"; font-size: 0.35em; color: var(--ink-dim); letter-spacing: 0.2em; }
+
+.stats { display: flex; gap: 14px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
+.stat {
+  background: var(--navy-panel); border: 1px solid rgba(0, 174, 239, 0.25);
+  border-radius: var(--radius); padding: 12px 22px; min-width: 140px;
+  display: flex; flex-direction: column;
+}
+.stat-label { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-dim); }
+.stat-value { font-size: 30px; font-weight: 800; }
+
+.save-form { margin-top: 20px; font-size: 16px; }
+.save-form .save-row { display: inline-flex; gap: 10px; margin-top: 10px; }
+.save-form input {
+  width: 96px; padding: 10px; text-align: center;
+  font-family: var(--font); font-size: 18px; font-weight: 800; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--ink); background: var(--navy-panel);
+  border: 1px solid var(--c9-blue); border-radius: 10px;
+}
+
+.footer { margin-top: auto; padding-top: 18px; text-align: center; font-size: 12px; color: var(--ink-dim); }
+
+@media (max-width: 560px) {
+  .hud-value { font-size: 28px; }
+  #arena { min-height: 300px; }
+  .btn-icon { width: 44px; height: 44px; }
+}

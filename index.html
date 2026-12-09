@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud9 Aim Rush — Event Mini Game</title>
+<meta name="description" content="Cloud9 Aim Rush: a 60-second aim & reaction mini game built for Cloud9 event booths.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ======================= START SCREEN ======================= -->
+  <section id="screen-start" class="screen active">
+    <div class="logo" aria-hidden="true">
+      <span class="logo-cloud">CLOUD9</span>
+      <span class="logo-rush">AIM RUSH</span>
+    </div>
+    <p class="tagline">60 seconds. Pure aim. How fast are your hands?</p>
+
+    <div class="howto">
+      <div class="howto-item">
+        <span class="howto-icon target-dot"></span>
+        <p><strong>Click the blue targets</strong><br>Smaller target = more points.</p>
+      </div>
+      <div class="howto-item">
+        <span class="howto-icon combo-dot">×5</span>
+        <p><strong>Chain combos</strong><br>Consecutive hits raise your score multiplier.</p>
+      </div>
+      <div class="howto-item">
+        <span class="howto-icon danger-dot">✕</span>
+        <p><strong>Avoid red traps &amp; empty clicks</strong><br>They cost points and break your combo.</p>
+      </div>
+    </div>
+
+    <button id="btn-start" class="btn-primary" type="button">▶&nbsp; Start Game</button>
+    <p class="hint">Mouse or touch · Sound on recommended · Press <kbd>Space</kbd> to start</p>
+
+    <div class="board">
+      <h3>🏆 Booth Leaderboard — Top 5</h3>
+      <ol id="board-start" class="board-list"></ol>
+    </div>
+  </section>
+
+  <!-- ======================= GAME SCREEN ======================= -->
+  <section id="screen-game" class="screen">
+    <div id="hud">
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span id="hud-score" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Combo</span>
+        <span class="hud-value"><span id="hud-combo">0</span><span id="hud-mult" class="mult">×1.0</span></span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Time</span>
+        <span id="hud-time" class="hud-value">60</span>
+      </div>
+      <button id="btn-mute" class="btn-icon" type="button" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+    </div>
+    <div id="timebar"><div id="timebar-fill"></div></div>
+    <div id="arena" aria-label="Game arena"></div>
+    <p class="hint">Targets speed up as time runs out — don't blink.</p>
+  </section>
+
+  <!-- ======================= END SCREEN ======================= -->
+  <section id="screen-end" class="screen">
+    <p class="end-kicker">Time's up!</p>
+    <h2 id="end-rank" class="rank">ROOKIE</h2>
+    <div id="end-score" class="end-score">0</div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Max Combo</span><span id="stat-combo" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Targets Hit</span><span id="stat-hits" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Accuracy</span><span id="stat-acc" class="stat-value">0%</span></div>
+    </div>
+
+    <form id="save-form" class="save-form" hidden>
+      <label for="initials">🎉 You made the Top 5! Enter your initials:</label>
+      <span class="save-row">
+        <input id="initials" type="text" maxlength="3" autocomplete="off" spellcheck="false" placeholder="ACE">
+        <button class="btn-secondary" type="submit">Save Score</button>
+      </span>
+    </form>
+
+    <div class="board">
+      <h3>🏆 Booth Leaderboard — Top 5</h3>
+      <ol id="board-end" class="board-list"></ol>
+    </div>
+
+    <button id="btn-again" class="btn-primary" type="button">↻&nbsp; Play Again</button>
+    <p class="hint">Press <kbd>Space</kbd> to play again</p>
+  </section>
+
+  <footer class="footer">Cloud9 Aim Rush · Fan-made event mini game · Built for the Cloud9 × JetBrains “Sky's The Limit” Hackathon</footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
